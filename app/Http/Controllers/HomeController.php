@@ -7,11 +7,22 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $cars = Car::where('published_at', '<', now())
-            ->orderByDesc('published_at')
-            ->limit(30)->get();
+        $query = Car::whereNotNull('published_at')
+            ->with(['maker', 'model', 'city', 'carType', 'fuelType', 'primaryImage'])
+            ->where('published_at', '<=', now())
+            ->orderByDesc('published_at');
+
+        $featuredCars = (clone $query)
+            ->take(3)
+            ->get();
+
+        $cars = (clone $query)
+            ->take(30)
+            ->get();
+
         return view('home.index', [
-            'cars' => $cars,
+            'featuredCars' => $featuredCars,
+            'cars'         => $cars,
         ]);
     }
 }

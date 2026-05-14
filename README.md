@@ -1,59 +1,109 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🚗 Car Selling Marketplace - Modern Laravel Platform
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+[![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
+[![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
+[![Alpine.js](https://img.shields.io/badge/Alpine.js-8BC0D0?style=for-the-badge&logo=alpine.js&logoColor=white)](https://alpinejs.dev)
+[![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
 
-## About Laravel
+A premium, fully-functional car selling marketplace built with **Laravel 12**. This platform allows users to list their cars, manage multiple images, and discover their next vehicle through an advanced filtering system.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## ✨ Core Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 🛒 Listing Management
+- **Full Car CRUD**: Create, edit, and delete car listings with detailed specifications.
+- **Multiple Image Uploads**: Upload and manage high-quality car galleries with dynamic previews.
+- **Feature Checklists**: Comprehensive feature selection (ABS, Air Conditioning, GPS, etc.).
+- **Soft Deletes**: Securely archive listings without permanent data loss.
 
-## Learning Laravel
+### 🔍 Discovery & Search
+- **Advanced Filtering**: Search by Maker, Model, Year, Price, Fuel Type, and City.
+- **Smart Sorting**: Order results by price and date to find the best deals.
+- **Interactive Watchlist**: Save favourite cars to a personal watchlist with AJAX-powered heart toggles.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 👤 User Experience
+- **Personal Dashboard**: Manage "My Cars" with status tracking and quick actions.
+- **Seller Profiles**: View seller information and their current inventory.
+- **Responsive Design**: Fully optimized for mobile, tablet, and desktop viewing.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## 🛠 Tech Stack
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+| Technology | Purpose |
+| :--- | :--- |
+| **Laravel 12.x** | Backend logic and RESTful routing |
+| **TailwindCSS** | Modern, utility-first styling |
+| **Alpine.js** | Lightweight interactivity for car carousels and forms |
+| **MySQL 8.0+** | Relational data management |
+| **Vite** | Fast frontend asset bundling |
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## 🚀 Installation Guide
 
-## Contributing
+### 1. Prerequisites
+- **PHP 8.2+**
+- **Composer**
+- **Node.js & NPM**
+- **MySQL**
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 2. Setup
 
-## Code of Conduct
+```bash
+# Clone the repository
+git clone https://github.com/jawadelachhab/car-selling-laravel.git
+cd car-selling-laravel
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# Install dependencies
+composer install
+npm install && npm run build
 
-## Security Vulnerabilities
+# Configure environment
+cp .env.example .env
+php artisan key:generate
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 3. Database Configuration
+Update your `.env` file with your credentials:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=car_selling
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## License
+### 4. Initialize Data
+```bash
+# Create database and run migrations
+php artisan migrate --seed
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# Link storage for images
+php artisan storage:link
+```
+
+---
+
+## 📸 System Architecture
+
+The project utilizes a relational database structure designed for scalability:
+- **Makers & Models**: Hierarchical brand management.
+- **Locations**: Geographically scoped listings (States & Cities).
+- **Features**: Dedicated attributes table for granular car specifications.
+- **Media**: Secure storage linking multiple images to a single car entity.
+
+---
+
+## 🎨 Design Philosophy
+The UI follows a **Premium Aesthetic**:
+- **Clean Typography**: Uses the Ubuntu font family for readability and modern feel.
+- **Micro-interactions**: Smooth transitions and hover effects for a responsive feel.
+- **High Contrast**: Strategic use of primary and secondary colors for clear Call-to-Actions.
+
+---
+
+## 📜 License
+This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

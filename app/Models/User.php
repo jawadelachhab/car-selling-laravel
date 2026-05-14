@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Str;
 
 class User extends Authenticatable
 {
@@ -23,6 +24,7 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+         'phone',
         'password',
     ];
 
@@ -49,11 +51,11 @@ class User extends Authenticatable
         ];
     }
 
-    public function favouredUsers(): BelongsToMany
+    public function favouriteCars(): BelongsToMany
     {
         return $this->belongsToMany(Car::class, 'favourite_cars');
-
     }
+
 
 
     

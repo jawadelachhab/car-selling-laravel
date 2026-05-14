@@ -20,7 +20,7 @@ class CarImageFactory extends Factory
     {
         return [
             
-        'image_path'=> fake()->imageUrl,
+        'image_path'=> 'https://placehold.co/600x400',
         'postition'=> function (array $attributes) {
                 return Car::find($attributes['car_id'])->images()->count();
             }

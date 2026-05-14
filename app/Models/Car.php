@@ -2,6 +2,7 @@
 namespace App\Models;
 
 use App\Models\CarImage;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model as EloquentModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -16,14 +17,14 @@ class Car extends EloquentModel
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
-        'maker_id',
+        'maker_id', 
         'model_id',
         'year',
         'price',
         'vin',
         'mileage',
         'car_type_id',
-        'fuel_id',
+        'fuel_type_id',
         'user_id',
         'city_id',
         'address',
@@ -83,6 +84,12 @@ class Car extends EloquentModel
     {
         return $this->belongsToMany(User::class, 'favourite_cars');
 
+    }
+
+
+
+    public function getCreateDate(){
+        return (new Carbon($this->created_at))->format('Y-m-d');
     }
 
 }
